@@ -59,6 +59,10 @@ index.html          the whole app: markup, styles, shaders and scripts
 assets/preview.jpg  screenshot used in this README
 ```
 
+## See also
+
+[Lumen Lotus](https://github.com/diablo-stha/lumen-lotus), a lotus pond with live reflections, built in the same style.
+
 ## License
 
 [MIT](LICENSE)
