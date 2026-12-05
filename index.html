@@ -15,7 +15,7 @@
    PICTURE: the full-screen WebGL bloom itself; UI floats over it like frosted glass.
    COLOUR and TYPE: each cultivar sets the ground and accent; Cormorant italic name, Manrope controls.
    LAYOUT: name top-left, one glass control bar bottom-centre, everything fades when idle. */
-:root{color-scheme:dark;--ink:#f4eef1;--dim:rgba(244,238,241,.62);--glass:rgba(18,14,22,.46);--line:rgba(255,255,255,.09);--accent:#ff7aa6}
+:root{color-scheme:dark;--ink:#f4eef1;--dim:rgba(244,238,241,.62);--glass:rgba(22,17,27,.36);--line:rgba(255,255,255,.09);--accent:#ff7aa6;--out:cubic-bezier(.16,1,.3,1)}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%;background:#050305;overflow:hidden;color:var(--ink);font:15px/1.5 Manrope,system-ui,-apple-system,Segoe UI,sans-serif;-webkit-font-smoothing:antialiased}
 canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
@@ -27,14 +27,22 @@ body.focus .ui{opacity:0!important;visibility:hidden;pointer-events:none}
 .brand h1{margin:0;font:italic 500 clamp(34px,4.6vw,52px)/1.02 "Cormorant Garamond",Georgia,serif;letter-spacing:.005em}
 .brand p{margin:6px 0 0;color:var(--dim);font-size:14px}
 .brand p b{color:var(--ink);font-weight:500}
-.bar{position:fixed;left:50%;bottom:clamp(14px,3vh,30px);transform:translateX(-50%);display:flex;align-items:center;gap:6px;padding:7px;border-radius:22px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);box-shadow:0 18px 50px rgba(0,0,0,.45)}
+.glass{background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(18px) saturate(150%);-webkit-backdrop-filter:blur(18px) saturate(150%);
+  box-shadow:0 18px 50px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.12),inset 0 -1px 0 rgba(0,0,0,.3)}
+.glass::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;pointer-events:none;   /* lit rim: bright top-left, fading round */
+  background:linear-gradient(135deg,rgba(255,255,255,.34),rgba(255,255,255,.06) 38%,rgba(255,255,255,0) 62%,rgba(255,255,255,.1));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.glass::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:.05;   /* grain against banding */
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.bar{position:fixed;left:50%;bottom:clamp(14px,3vh,30px);transform:translateX(-50%);display:flex;align-items:center;gap:6px;padding:7px;border-radius:22px}
 body.idle .bar:not(:hover):not(:focus-within){transform:translate(-50%,8px)}
 .sep{width:1px;align-self:stretch;margin:8px 4px;background:var(--line)}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;border-radius:15px;min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 12px;transition:background .25s}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;border-radius:15px;min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 12px;transition:background .2s,transform .14s var(--out)}
+button:active{transform:scale(.94);transition-duration:.06s}
 button:hover{background:rgba(255,255,255,.07)}
 button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 button svg{width:20px;height:20px;flex:none}
-button[aria-pressed=true]{background:rgba(255,255,255,.1)}
+button[aria-pressed=true]{background:color-mix(in srgb,var(--accent) 20%,rgba(255,255,255,.06))}
 .bloom{padding:0 16px 0 6px;font-weight:600}
 .ring{position:relative;width:36px;height:36px}
 .ring svg{position:absolute;inset:0;width:36px;height:36px;transform:rotate(-90deg)}
@@ -42,7 +50,7 @@ button[aria-pressed=true]{background:rgba(255,255,255,.1)}
 .ring circle{fill:none;stroke-width:2}
 .sw{display:flex;gap:2px}
 .sw button{padding:0;min-width:40px}
-.sw i{width:22px;height:22px;border-radius:50%;display:block;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25);transition:transform .3s,box-shadow .3s}
+.sw i{width:22px;height:22px;border-radius:50%;display:block;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25);transition:transform .25s var(--out),box-shadow .25s}
 .sw button[aria-pressed=true]{background:none}
 .sw button[aria-pressed=true] i{transform:scale(1.12);box-shadow:0 0 0 2px #050305,0 0 0 3.5px var(--ink)}
 .wind{display:flex;align-items:center;gap:8px;padding:0 10px;color:var(--dim);font-size:13px}
@@ -54,11 +62,14 @@ input[type=range]::-moz-range-progress{height:3px;border-radius:3px;background:v
 input[type=range]::-moz-range-thumb{width:16px;height:16px;border:0;border-radius:50%;background:var(--ink)}
 .hint{position:fixed;left:50%;bottom:calc(clamp(14px,3vh,30px) + 74px);transform:translateX(-50%);color:var(--dim);font-size:13px;white-space:nowrap;transition:opacity 1.2s;pointer-events:none}
 .hint.gone{opacity:0}
-.toast{position:fixed;left:50%;top:22px;transform:translate(-50%,-10px);padding:10px 16px;border-radius:14px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);font-size:13px;opacity:0;transition:.5s;pointer-events:none}
-.toast.on{opacity:1;transform:translate(-50%,0)}
-.shot{position:fixed;inset:0;display:none;place-items:center;background:rgba(3,2,4,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:24px;z-index:5}
-.shot.on{display:grid}
-.shot figure{margin:0;max-width:min(920px,100%);background:var(--glass);border:1px solid var(--line);border-radius:20px;padding:12px}
+.toast{position:fixed;left:50%;top:22px;transform:translate(-50%,-10px);padding:10px 16px;border-radius:14px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .18s ease-in,transform .18s ease-in}
+.toast.on{opacity:1;transform:translate(-50%,0);transition:opacity .25s var(--out),transform .25s var(--out)}
+.shot{position:fixed;inset:0;display:none;place-items:center;background:rgba(3,2,4,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:24px;z-index:5;
+  opacity:0;transition:opacity .16s ease-in,display .16s allow-discrete}
+.shot.on{display:grid;opacity:1;transition:opacity .22s var(--out),display .22s allow-discrete}
+.shot figure{position:relative;margin:0;max-width:min(920px,100%);border-radius:20px;padding:12px;transform:scale(.97);transition:transform .22s var(--out)}
+.shot.on figure{transform:none}
+@starting-style{.shot.on{opacity:0}.shot.on figure{transform:scale(.97)}}
 .shot img{display:block;width:100%;max-height:68vh;object-fit:contain;border-radius:12px}
 .shot figcaption{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:10px 4px 2px;color:var(--dim);font-size:14px}
 .shot a{color:var(--ink)}
@@ -72,7 +83,16 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border:0;border-radiu
   #bFocus{order:6}
   .hint{bottom:150px;white-space:normal;text-align:center;width:86vw}
 }
-@media (prefers-reduced-motion:reduce){.ui,.hint,.toast{transition:none}}
+@media (prefers-reduced-motion:reduce){
+  .ui,.hint,.toast,.toast.on,.shot,.shot.on{transition-property:opacity,display;transition-duration:.15s}   /* keep short fades, drop the slides */
+  button:active,.shot figure{transform:none}
+}
+@media (prefers-reduced-transparency:reduce){
+  .glass{background:#141016;backdrop-filter:none;-webkit-backdrop-filter:none}
+  .glass::after{display:none}
+  .shot{background:rgba(3,2,4,.94);backdrop-filter:none;-webkit-backdrop-filter:none}
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.glass{background:rgba(18,14,22,.9)}}
 </style>
 </head>
 <body>
@@ -85,7 +105,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border:0;border-radiu
 
 <div class="hint ui" id="hint">Drag to orbit · Scroll or pinch to zoom · Space to pause</div>
 
-<nav class="bar ui" aria-label="Lily controls">
+<nav class="bar glass ui" aria-label="Lily controls">
   <button class="bloom" id="bBloom" title="Bloom / close (B)">
     <span class="ring">
       <svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="16" stroke="rgba(255,255,255,.14)"/><circle id="prog" cx="18" cy="18" r="16" stroke="var(--accent)" stroke-linecap="round" stroke-dasharray="100.5" stroke-dashoffset="100.5"/></svg>
@@ -114,10 +134,10 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border:0;border-radiu
   </button>
 </nav>
 
-<div class="toast" id="toast" role="status"></div>
+<div class="toast glass" id="toast" role="status"></div>
 
 <div class="shot" id="shot" role="dialog" aria-modal="true" aria-label="Captured still">
-  <figure><img id="shotImg" alt="Still frame of the lily">
+  <figure class="glass"><img id="shotImg" alt="Still frame of the lily">
     <figcaption><span id="shotTip">Right-click or long-press the image to save it.</span>
       <span><a id="shotDl" download="lumen-lily.png" hidden>Download</a> <button id="shotClose">Close</button></span></figcaption>
   </figure>
@@ -132,7 +152,8 @@ const gl = cv.getContext('webgl2', { antialias: false, alpha: false, powerPrefer
 if (!gl) { document.getElementById('fail').style.display = 'grid'; throw new Error('no webgl2'); }
 cv.addEventListener('webglcontextlost', e => e.preventDefault());
 cv.addEventListener('webglcontextrestored', () => location.reload());
-const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const motionMQ = matchMedia('(prefers-reduced-motion: reduce)');
+let reduced = motionMQ.matches;
 
 /* ---------- tiny math ---------- */
 const TAU = Math.PI * 2;
@@ -501,6 +522,12 @@ const st = { t: 0, bloom: reduced ? 1 : 0, target: reduced ? 1 : 0, wind: reduce
 const cam = { yaw: -.1, pitch: .12, dist: 6.0, ty: -.1, tp: .12, td: 6.0 };
 let lastInput = performance.now(), wantShot = false;
 if (!reduced) setTimeout(() => { st.target = 1; syncUI(); }, 900);
+// the OS setting can change while the page is open: calm the scene right away
+motionMQ.addEventListener('change', e => {
+  reduced = e.matches; if (!reduced) return;
+  st.wind = Math.min(st.wind, .1); st.target = 1;
+  wind.value = Math.round(st.wind * 100); wind.style.setProperty('--p', wind.value + '%'); syncUI();
+});
 
 /* ---------- frame ---------- */
 let last = performance.now();
@@ -512,7 +539,7 @@ function frame(now) {
     st.bloom += Math.sign(st.target - st.bloom) * Math.min(Math.abs(st.target - st.bloom), dt * sp);
   }
   st.pollen += (st.pollenT - st.pollen) * Math.min(1, dt * 2);
-  if (!reduced && now - lastInput > 3500) cam.ty += dt * .07;
+  if (!reduced && !st.paused && now - lastInput > 3500) cam.ty += dt * .07;
   const kf = Math.min(1, dt * 5);
   cam.yaw += (cam.ty - cam.yaw) * kf; cam.pitch += (cam.tp - cam.pitch) * kf; cam.dist += (cam.td - cam.dist) * kf;
   const kp = Math.min(1, dt * 2.6);
