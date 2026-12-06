@@ -68,7 +68,7 @@ Needs a browser with **WebGL 2**: current Chrome, Edge, Firefox or Safari.
 index.html          the whole app: markup, styles, shaders and scripts
 assets/bloom.gif    animation used in this README
 assets/preview.jpg  still screenshot
-assets/social.jpg   link preview image (1280×640)
+assets/social.jpg   link preview image (1200×630)
 ```
 
 ## License
