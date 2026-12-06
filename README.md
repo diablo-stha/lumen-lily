@@ -71,6 +71,10 @@ assets/preview.jpg  still screenshot
 assets/social.jpg   link preview image (1200×630)
 ```
 
+## See also
+
+[Lumen Lotus](https://github.com/diablo-stha/lumen-lotus), a lotus pond with live reflections, built in the same style.
+
 ## License
 
 [MIT](LICENSE)
