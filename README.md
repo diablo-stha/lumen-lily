@@ -2,11 +2,21 @@
 
 A bouquet of lilies that blooms in real time: more than 400,000 glowing points, drawn by hand-written WebGL 2 shaders in one HTML file with no libraries.
 
+<p>
+  <a href="https://diablo-stha.github.io/lumen-lily/"><img src="https://img.shields.io/badge/demo-live-ff4f9a?style=flat-square" alt="Live demo"></a>
+  <img src="https://img.shields.io/badge/WebGL-2-990000?style=flat-square&logo=webgl&logoColor=white" alt="WebGL 2">
+  <img src="https://img.shields.io/badge/dependencies-0-brightgreen?style=flat-square" alt="Zero dependencies">
+  <img src="https://img.shields.io/badge/size-45%20KB-blue?style=flat-square" alt="45 KB, one HTML file">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-lightgrey?style=flat-square" alt="MIT license"></a>
+</p>
+
 **[▶ Live demo](https://diablo-stha.github.io/lumen-lily/)**
 
 <p align="center">
-  <img src="assets/preview.jpg" alt="Three pink Stargazer lilies, a closed bud and a faded drooping lily, made of glowing particles on a dark misty background" width="420">
+  <a href="https://diablo-stha.github.io/lumen-lily/"><img src="assets/bloom.gif" alt="Three pink Stargazer lilies made of glowing particles opening one after another beside a closed bud and a faded drooping lily" width="360"></a>
 </p>
+
+If you like it, a ⭐ helps other people find it.
 
 ## Features
 
@@ -56,7 +66,9 @@ Needs a browser with **WebGL 2**: current Chrome, Edge, Firefox or Safari.
 
 ```
 index.html          the whole app: markup, styles, shaders and scripts
-assets/preview.jpg  screenshot used in this README
+assets/bloom.gif    animation used in this README
+assets/preview.jpg  still screenshot
+assets/social.jpg   link preview image (1280×640)
 ```
 
 ## License
